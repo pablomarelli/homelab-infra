@@ -18,6 +18,7 @@ Three automated backup jobs run across the `monitoring` and `forgejo` namespaces
 |---|---|---|
 | `authentik` | `pg_dump -Fc` (custom binary) | `authentik_YYYYMMDD_HHMMSS.dump` |
 | `umami` | `pg_dump -Fc` (custom binary) | `umami_YYYYMMDD_HHMMSS.dump` |
+| `finance` | `pg_dump -Fc` (custom binary) | `finance_YYYYMMDD_HHMMSS.dump` |
 
 ### Retention
 

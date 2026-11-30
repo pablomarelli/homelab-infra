@@ -1,0 +1,17 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: finance-manager-db
+  namespace: finance
+spec:
+  refreshInterval: 6h
+  secretStoreRef:
+    name: onepassword
+    kind: ClusterSecretStore
+  target:
+    name: finance-manager-db
+    creationPolicy: Owner
+  data:
+    - secretKey: password
+      remoteRef:
+        key: Finance Manager DB/password

@@ -43,6 +43,12 @@ spec:
                   # Backup umami database
                   echo "Backing up umami..."
                   pg_dump -Fc umami > "$BACKUP_DIR/umami_$TIMESTAMP.dump"
+
+                  # Backup finance database (if provisioned)
+                  if psql -tAc "SELECT 1 FROM pg_database WHERE datname='finance'" | grep -q 1; then
+                    echo "Backing up finance..."
+                    pg_dump -Fc finance > "$BACKUP_DIR/finance_$TIMESTAMP.dump"
+                  fi
                   
                   echo "Backups completed successfully"
                   
@@ -51,6 +57,7 @@ spec:
                   cd $BACKUP_DIR
                   ls -t authentik_*.dump 2>/dev/null | tail -n +15 | xargs -r rm -f
                   ls -t umami_*.dump 2>/dev/null | tail -n +15 | xargs -r rm -f
+                  ls -t finance_*.dump 2>/dev/null | tail -n +15 | xargs -r rm -f
                   
                   echo "Backup job completed"
                   ls -la $BACKUP_DIR
