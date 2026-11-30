@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: finance-manager
+  namespace: finance
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: finance-manager
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http

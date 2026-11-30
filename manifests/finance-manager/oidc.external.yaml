@@ -1,0 +1,20 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: finance-manager-oidc
+  namespace: finance
+spec:
+  refreshInterval: 6h
+  secretStoreRef:
+    name: onepassword
+    kind: ClusterSecretStore
+  target:
+    name: finance-manager-oidc
+    creationPolicy: Owner
+  data:
+    - secretKey: client-id
+      remoteRef:
+        key: Finance Manager OIDC/client-id
+    - secretKey: client-secret
+      remoteRef:
+        key: Finance Manager OIDC/client-secret

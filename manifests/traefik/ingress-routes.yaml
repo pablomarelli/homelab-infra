@@ -204,23 +204,9 @@ spec:
         - name: portfolio-svc
           port: 80
 ---
-# Disabled with the Finance Manager and Home Assistant applications.
-# Restore these routes when their backing services are available again.
-# apiVersion: traefik.io/v1alpha1
-# kind: IngressRoute
-# metadata:
-#   name: finance
-#   namespace: finance
-# spec:
-#   entryPoints:
-#     - web
-#   routes:
-#     - match: Host(`finance.pablomarelli.dev`)
-#       kind: Rule
-#       services:
-#         - name: finance-svc
-#           port: 80
-# ---
+# Finance Manager manages its own IngressRoute in manifests/finance-manager/ingressroute.yaml.
+# Disabled with the Home Assistant application.
+# Restore this route when its backing service is available again.
 # apiVersion: traefik.io/v1alpha1
 # kind: IngressRoute
 # metadata:

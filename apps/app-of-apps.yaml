@@ -14,7 +14,7 @@ spec:
     path: apps
     directory:
       # Remove a project's exclusion when re-enabling its manifest.
-      exclude: '{finance-manager.yaml,home-assistant.yaml}'
+      exclude: '{home-assistant.yaml}'
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd
