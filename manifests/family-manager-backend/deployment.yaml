@@ -57,6 +57,8 @@ spec:
               value: America/Argentina/Buenos_Aires
             - name: SESSION_TTL
               value: 720h
+            - name: MCP_ALLOW_LOOPBACK_REDIRECTS
+              value: "true"
             - name: BACKUP_DIR
               value: /data/backups
           securityContext:
