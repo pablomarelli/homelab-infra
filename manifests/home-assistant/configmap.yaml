@@ -12,3 +12,6 @@ data:
     automation: !include automations.yaml
     script: !include scripts.yaml
     scene: !include scenes.yaml
+
+    shell_command:
+      cleanup_camera_snapshots: "find /config/www/snapshots -type f -name '*.jpg' -mtime +30 -delete"

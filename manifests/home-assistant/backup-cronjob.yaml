@@ -42,6 +42,7 @@ spec:
                     --exclude='home-assistant.log*' \
                     --exclude='deps' \
                     --exclude='tts' \
+                    --exclude='www/snapshots' \
                     --exclude='__pycache__' \
                     -cf - . | tar -C "$TMP_DIR" -xf -
 
