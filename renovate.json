@@ -1,0 +1,75 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "timezone": "America/Argentina/Buenos_Aires",
+  "schedule": [
+    "on sunday before 6am"
+  ],
+  "dependencyDashboard": true,
+  "dependencyDashboardTitle": "Renovate Dependency Dashboard",
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 10,
+  "labels": [
+    "dependencies"
+  ],
+  "ignorePaths": [
+    "bootstrap/**"
+  ],
+  "argocd": {
+    "managerFilePatterns": [
+      "/^apps/.+\\.ya?ml$/"
+    ]
+  },
+  "kubernetes": {
+    "managerFilePatterns": [
+      "/^manifests/.+\\.ya?ml$/",
+      "/^infrastructure/cloudflared/.+\\.ya?ml$/"
+    ]
+  },
+  "packageRules": [
+    {
+      "description": "Ignore own homelab images (updated automatically by homelab-workflows)",
+      "matchPackageNames": [
+        "/^ghcr\\.io/pablomarelli//"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Keep Authentik Helm chart and outpost proxy image in sync",
+      "matchPackageNames": [
+        "authentik",
+        "ghcr.io/goauthentik/proxy"
+      ],
+      "groupName": "authentik"
+    },
+    {
+      "description": "Stay on PostgreSQL 16.x (major upgrades require manual pg_upgrade)",
+      "matchPackageNames": [
+        "postgres"
+      ],
+      "allowedVersions": "<17"
+    },
+    {
+      "description": "Group low-risk patch updates into a single weekly PR",
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "excludePackageNames": [
+        "authentik",
+        "ghcr.io/goauthentik/proxy"
+      ],
+      "groupName": "all patch updates"
+    },
+    {
+      "description": "Label major updates for manual changelog review",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "addLabels": [
+        "major-update"
+      ]
+    }
+  ]
+}
