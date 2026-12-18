@@ -17,7 +17,7 @@ spec:
           restartPolicy: OnFailure
           containers:
             - name: home-assistant-backup
-              image: alpine:3.23
+              image: alpine:3.25
               command:
                 - /bin/sh
                 - -c

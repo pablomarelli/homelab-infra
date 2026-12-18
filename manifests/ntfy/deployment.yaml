@@ -21,7 +21,7 @@ spec:
         homelab/power: battery-backed
       containers:
         - name: ntfy
-          image: binwiederhier/ntfy:v2.34.0
+          image: binwiederhier/ntfy:v2.38.4
           args:
             - serve
           ports:

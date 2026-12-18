@@ -23,7 +23,7 @@ spec:
       dnsPolicy: ClusterFirstWithHostNet
       initContainers:
         - name: init-config-files
-          image: busybox:1.37
+          image: busybox:1.38
           command:
             - /bin/sh
             - -c
