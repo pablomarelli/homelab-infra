@@ -46,7 +46,7 @@ spec:
             - name: WORKOUT_OIDC_ISSUER
               value: https://auth.pablomarelli.dev/application/o/repbook/
             - name: WORKOUT_OIDC_SESSION_SECONDS
-              value: '3600'
+              value: '2592000'
             - name: WORKOUT_OIDC_CLIENT_ID
               valueFrom:
                 secretKeyRef:
