@@ -70,7 +70,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: collector
-          image: busybox:1.37
+          image: busybox:1.38
           command: [sh, /scripts/collect.sh]
           securityContext:
             allowPrivilegeEscalation: false
@@ -94,7 +94,7 @@ spec:
               mountPath: /scripts
               readOnly: true
         - name: http
-          image: busybox:1.37
+          image: busybox:1.38
           command: [httpd, -f, -p, '9101', -h, /metrics]
           ports:
             - name: metrics
