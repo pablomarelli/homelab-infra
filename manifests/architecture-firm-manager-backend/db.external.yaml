@@ -1,0 +1,17 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: architecture-firm-manager-db
+  namespace: architecture-firm-manager
+spec:
+  refreshInterval: 24h
+  secretStoreRef:
+    name: onepassword
+    kind: ClusterSecretStore
+  target:
+    name: architecture-firm-manager-db
+    creationPolicy: Owner
+  data:
+    - secretKey: password
+      remoteRef:
+        key: Architecture Firm Manager DB/password

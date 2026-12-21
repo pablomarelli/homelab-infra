@@ -1,0 +1,20 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: architecture-firm-manager-oidc
+  namespace: architecture-firm-manager
+spec:
+  refreshInterval: 24h
+  secretStoreRef:
+    name: onepassword
+    kind: ClusterSecretStore
+  target:
+    name: architecture-firm-manager-oidc
+    creationPolicy: Owner
+  data:
+    - secretKey: client-id
+      remoteRef:
+        key: Architecture Firm Manager OIDC/client-id
+    - secretKey: client-secret
+      remoteRef:
+        key: Architecture Firm Manager OIDC/client-secret

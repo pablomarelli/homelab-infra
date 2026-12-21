@@ -1,0 +1,115 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: architecture-firm-manager-backend
+  namespace: architecture-firm-manager
+spec:
+  replicas: 1
+  # Startup runs PostgreSQL migrations; do not overlap old and new versions.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: architecture-firm-manager-backend
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: architecture-firm-manager-backend
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector:
+        homelab/power: battery-backed
+      imagePullSecrets:
+        - name: architecture-firm-manager-ghcr
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: backend
+          image: ghcr.io/pablomarelli/architecture-firm-manager-backend:0.1.1
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: APP_ENV
+              value: production
+            - name: HTTP_ADDRESS
+              value: ":8080"
+            - name: POSTGRES_HOST
+              value: postgresql.monitoring.svc.cluster.local
+            - name: POSTGRES_PORT
+              value: "5432"
+            - name: POSTGRES_DB
+              value: afm
+            - name: POSTGRES_USER
+              value: afm
+            - name: POSTGRES_SSLMODE
+              value: disable
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: architecture-firm-manager-db
+                  key: password
+            - name: POSTGRES_MIGRATIONS_DIR
+              value: db/migrations
+            - name: AUTH_MODE
+              value: oidc
+            - name: PUBLIC_URL
+              value: https://arq.pablomarelli.dev
+            - name: OIDC_ISSUER
+              value: https://auth.pablomarelli.dev/application/o/architecture-firm-manager/
+            - name: OIDC_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: architecture-firm-manager-oidc
+                  key: client-id
+            - name: OIDC_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: architecture-firm-manager-oidc
+                  key: client-secret
+            - name: SESSION_TTL
+              value: 720h
+            - name: MCP_ALLOW_LOOPBACK_REDIRECTS
+              value: "true"
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          startupProbe:
+            httpGet:
+              path: /ready
+              port: http
+            periodSeconds: 5
+            failureThreshold: 24
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            timeoutSeconds: 3
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
+      terminationGracePeriodSeconds: 30

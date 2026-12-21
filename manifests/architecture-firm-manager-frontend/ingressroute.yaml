@@ -1,0 +1,14 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: architecture-firm-manager-frontend
+  namespace: architecture-firm-manager
+spec:
+  entryPoints: [web]
+  routes:
+    - match: Host(`arq.pablomarelli.dev`)
+      kind: Rule
+      priority: 10
+      services:
+        - name: architecture-firm-manager-frontend
+          port: 8080
