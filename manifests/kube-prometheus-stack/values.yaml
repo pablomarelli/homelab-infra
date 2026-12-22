@@ -1,8 +1,6 @@
 # Grafana configuration
 grafana:
   enabled: true
-  image:
-    tag: "13.2.5-distroless"
   persistence:
     enabled: true
     size: 5Gi
