@@ -36,6 +36,8 @@ server:
       value: "authentik"
     - name: AUTHENTIK_POSTGRESQL__USER
       value: "authentik"
+    - name: AUTHENTIK_WEB__BASE_URL
+      value: "https://auth.pablomarelli.dev"
 worker:
   replicas: 1
   deploymentStrategy:
@@ -68,5 +70,7 @@ worker:
       value: "authentik"
     - name: AUTHENTIK_POSTGRESQL__USER
       value: "authentik"
+    - name: AUTHENTIK_WEB__BASE_URL
+      value: "https://auth.pablomarelli.dev"
 postgresql:
   enabled: false
