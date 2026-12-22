@@ -1,3 +1,45 @@
+# Keep middleware resources in architecture-firm-manager: Traefik disallows
+# cross-namespace middleware references. The shared Authentik outpost remains in monitoring.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: admin-external-https-headers
+  namespace: architecture-firm-manager
+spec:
+  headers:
+    customRequestHeaders:
+      X-Forwarded-Proto: "https"
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: admin-authentik-auth
+  namespace: architecture-firm-manager
+spec:
+  forwardAuth:
+    address: http://ak-outpost-traefik.monitoring.svc.cluster.local:9000/outpost.goauthentik.io/auth/traefik
+    trustForwardHeader: true
+    authResponseHeaders:
+      - X-authentik-username
+      - X-authentik-groups
+      - X-authentik-email
+      - X-authentik-name
+      - X-authentik-uid
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: admin-strip-untrusted-authentik-headers
+  namespace: architecture-firm-manager
+spec:
+  headers:
+    customRequestHeaders:
+      X-Authentik-Uid: ""
+      X-Authentik-Username: ""
+      X-Authentik-Email: ""
+      X-Authentik-Name: ""
+      X-Authentik-Groups: ""
+---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
@@ -9,6 +51,10 @@ spec:
     - match: Host(`arq.pablomarelli.dev`) && (Path(`/admin`) || PathPrefix(`/admin/`))
       kind: Rule
       priority: 50
+      middlewares:
+        - name: admin-strip-untrusted-authentik-headers
+        - name: admin-external-https-headers
+        - name: admin-authentik-auth
       services:
         - name: architecture-firm-manager-admin
           port: 8080
