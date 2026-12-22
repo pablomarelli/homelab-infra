@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: proxy
-          image: ghcr.io/goauthentik/proxy:2026.8.5
+          image: ghcr.io/goauthentik/proxy:2026.11.1
           ports:
             - containerPort: 9000
             - containerPort: 9443
