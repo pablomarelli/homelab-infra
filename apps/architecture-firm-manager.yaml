@@ -43,3 +43,26 @@ spec:
       prune: false
       selfHeal: true
     syncOptions: [CreateNamespace=false]
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: architecture-firm-manager-admin
+  namespace: argocd
+  labels:
+    notifications.argocd/channel: main
+    notifications.argocd/profile: app
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/pablomarelli/homelab-infra.git
+    targetRevision: main
+    path: manifests/architecture-firm-manager-admin
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: architecture-firm-manager
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions: [CreateNamespace=false]
