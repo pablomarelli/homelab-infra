@@ -1,4 +1,4 @@
-# Architecture Firm Manager (Celia Arcucci Arquitectura)
+# Architecture Firm Manager
 
 Deployment runbook for `https://arq.pablomarelli.dev` (native Authentik OIDC browser sessions + MCP OAuth 2.1 for ChatGPT + shared cluster PostgreSQL).
 
@@ -25,10 +25,10 @@ In Authentik (`https://auth.pablomarelli.dev`):
    - **Signing Key**: `authentik Self-signed Certificate`
    - **Scopes**: `openid`, `profile`
 2. **Applications → Applications → Create**:
-   - **Name**: `Celia Arcucci Arquitectura`
+   - **Name**: `Architecture Firm Manager`
    - **Slug**: `architecture-firm-manager` (produces issuer `https://auth.pablomarelli.dev/application/o/architecture-firm-manager/`)
    - **Provider**: `Architecture Firm Manager`
-   - **Policy / Group Bindings**: Restrict access to Pablo & Celia's Authentik group/users.
+   - **Policy / Group Bindings**: Restrict access to the intended studio group/users.
 
 ### 2. Create 2 Items in 1Password (`homelab-secrets` vault)
 
@@ -133,4 +133,4 @@ gh variable set DEPLOY_ENABLED --body "true" -R pablomarelli/architecture-firm-m
 In ChatGPT → **Settings → Connectors / Apps → Add MCP Server**:
 - **URL**: `https://arq.pablomarelli.dev/mcp`
 - **Authentication**: **OAuth** (leave Client ID/Secret blank — dynamic client registration + PKCE S256 is handled automatically via `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server`).
-- Sign in via Authentik and click **Allow** on the **Celia Arcucci Arquitectura** consent screen.
+- Sign in via Authentik and click **Allow** on the **Architecture Firm Manager** consent screen.
