@@ -30,7 +30,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: geolingo
-          image: ghcr.io/pablomarelli/geolingo:0.1.0-cded7832c39735a31b363f12b86396028c58ae46
+          image: ghcr.io/pablomarelli/geolingo:0.1.0-7dbf073f346b185cf49330d3ee5936bd649c3be0
           ports:
             - name: http
               containerPort: 8000
