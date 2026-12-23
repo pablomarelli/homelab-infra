@@ -1,0 +1,20 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: geolingo-oidc
+  namespace: geolingo
+spec:
+  refreshInterval: 24h
+  secretStoreRef:
+    name: onepassword
+    kind: ClusterSecretStore
+  target:
+    name: geolingo-oidc
+    creationPolicy: Owner
+  data:
+    - secretKey: client-id
+      remoteRef:
+        key: GeoLingo OIDC/client-id
+    - secretKey: client-secret
+      remoteRef:
+        key: GeoLingo OIDC/client-secret

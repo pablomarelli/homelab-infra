@@ -1,0 +1,109 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: geolingo
+  namespace: geolingo
+spec:
+  replicas: 1
+  # Startup runs Alembic migrations; do not overlap old and new versions.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: geolingo
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: geolingo
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: geolingo-ghcr
+      nodeSelector:
+        homelab/power: battery-backed
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: geolingo
+          image: ghcr.io/pablomarelli/geolingo:0.1.0-5153dc95b09d8897ebcc8fbe63f09eca4ef91ca9
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: GEOLINGO_DATABASE_HOST
+              value: postgresql.monitoring.svc.cluster.local
+            - name: GEOLINGO_DATABASE_PORT
+              value: "5432"
+            - name: GEOLINGO_DATABASE_NAME
+              value: geolingo
+            - name: GEOLINGO_DATABASE_USER
+              value: geolingo
+            - name: GEOLINGO_DATABASE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: geolingo-db
+                  key: password
+            - name: GEOLINGO_PUBLIC_ORIGIN
+              value: https://geolingo.pablomarelli.dev
+            - name: GEOLINGO_SECURE_COOKIE
+              value: "true"
+            - name: GEOLINGO_AUTH_MODE
+              value: oidc
+            - name: GEOLINGO_OIDC_ISSUER
+              value: https://auth.pablomarelli.dev/application/o/geolingo/
+            - name: GEOLINGO_OIDC_SESSION_SECONDS
+              value: "2592000"
+            - name: GEOLINGO_OIDC_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: geolingo-oidc
+                  key: client-id
+                  optional: true
+            - name: GEOLINGO_OIDC_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: geolingo-oidc
+                  key: client-secret
+                  optional: true
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          startupProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 24
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            timeoutSeconds: 3
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
+      terminationGracePeriodSeconds: 30

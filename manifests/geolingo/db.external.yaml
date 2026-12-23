@@ -1,0 +1,17 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: geolingo-db
+  namespace: geolingo
+spec:
+  refreshInterval: 24h
+  secretStoreRef:
+    name: onepassword
+    kind: ClusterSecretStore
+  target:
+    name: geolingo-db
+    creationPolicy: Owner
+  data:
+    - secretKey: password
+      remoteRef:
+        key: GeoLingo DB/password

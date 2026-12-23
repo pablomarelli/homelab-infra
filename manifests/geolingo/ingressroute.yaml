@@ -1,0 +1,14 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: geolingo
+  namespace: geolingo
+spec:
+  entryPoints: [web]
+  routes:
+    - match: Host(`geolingo.pablomarelli.dev`)
+      kind: Rule
+      # Public PWA; optional Authentik OIDC handles cross-device sync.
+      services:
+        - name: geolingo
+          port: 8000
