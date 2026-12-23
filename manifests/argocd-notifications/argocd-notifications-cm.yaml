@@ -17,6 +17,14 @@ data:
       - name: Content-Type
         value: application/json
 
+  service.webhook.ntfy-deploys: |
+    url: http://ntfy.monitoring.svc.cluster.local
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: Authorization
+        value: Bearer $ntfy-publisher-token
+
   subscriptions: |
     - recipients:
       - discord-main
@@ -41,6 +49,20 @@ data:
       triggers:
       - on-sync-failed
       selector: notifications.argocd/channel=infra,notifications.argocd/profile=quiet
+
+    - recipients:
+      - ntfy-deploys
+      triggers:
+      - on-sync-succeeded
+      - on-sync-failed
+      selector: notifications.argocd/channel=main,notifications.argocd/profile=app
+
+    - recipients:
+      - ntfy-deploys
+      triggers:
+      - on-sync-succeeded
+      - on-sync-failed
+      selector: notifications.argocd/ntfy=deploys
 
   trigger.on-sync-succeeded: |
     - when: app.status.operationState != nil and app.status.operationState.phase in ['Succeeded'] and app.status.health.status == 'Healthy'
@@ -110,6 +132,17 @@ data:
               "timestamp": "{{.app.status.operationState.finishedAt}}"
             }]
           }
+      ntfy-deploys:
+        method: POST
+        body: |
+          {
+            "topic": "deploys",
+            "title": "{{.app.metadata.name}} live",
+            "message": "Synced & Healthy ({{.app.spec.destination.namespace}})",
+            "tags": ["rocket"],
+            "priority": 3,
+            "click": "https://argocd.pablomarelli.dev/applications/{{.app.metadata.name}}"
+          }
 
   template.app-sync-failed: |
     webhook:
@@ -168,4 +201,15 @@ data:
               ],
               "timestamp": "{{.app.status.operationState.finishedAt}}"
             }]
+          }
+      ntfy-deploys:
+        method: POST
+        body: |
+          {
+            "topic": "deploys",
+            "title": "{{.app.metadata.name}} sync failed",
+            "message": "Phase: {{.app.status.operationState.phase}} ({{.app.spec.destination.namespace}})",
+            "tags": ["rotating_light"],
+            "priority": 4,
+            "click": "https://argocd.pablomarelli.dev/applications/{{.app.metadata.name}}"
           }

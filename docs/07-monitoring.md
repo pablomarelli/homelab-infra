@@ -98,6 +98,14 @@ The Discord webhook URLs are stored in the `homelab-secrets` 1Password vault, in
 
 Both fields currently contain the same working webhook URL. They are separate routing aliases, not duplicate fields to remove: the current configuration requires both. Delivery tests for both aliases returned HTTP 204 after the missing main field was restored.
 
+### ntfy deploy notifications
+
+Argo CD Notifications also posts deploy status updates directly to the in-cluster `ntfy` service (`http://ntfy.monitoring.svc.cluster.local`) on the `deploys` topic:
+
+- **Triggers:** `on-sync-succeeded` (synced and `Healthy`) and `on-sync-failed` (`Error` / `Failed`).
+- **Scope:** All Applications labeled `notifications.argocd/channel: main` + `notifications.argocd/profile: app`, plus any Application explicitly labeled `notifications.argocd/ntfy: deploys` (such as `home-assistant`).
+- **Secret:** Store the `ntfy-publisher` token in 1Password (`homelab-secrets` vault, `argocd-notifications` item, field `ntfy-publisher-token`). External Secrets syncs it into `argocd/argocd-notifications-secret`.
+
 ### Custom disk alerts
 
 `manifests/alertmanager-config/custom-disk-alerts.yaml` adds `PrometheusRule` resources for disk space:
