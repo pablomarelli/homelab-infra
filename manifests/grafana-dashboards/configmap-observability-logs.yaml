@@ -35,7 +35,9 @@ data:
               {"text": "Authentik", "value": "authentik.*", "selected": false},
               {"text": "Uptime Kuma", "value": "uptime-kuma.*", "selected": false},
               {"text": "Umami", "value": "umami.*", "selected": false},
-              {"text": "PostgreSQL", "value": "postgresql.*", "selected": false}
+              {"text": "PostgreSQL", "value": "postgresql.*", "selected": false},
+              {"text": "Dozzle", "value": "dozzle.*", "selected": false},
+              {"text": "ntfy", "value": "ntfy.*", "selected": false}
             ]
           },
           {

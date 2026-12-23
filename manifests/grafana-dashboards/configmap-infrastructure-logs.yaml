@@ -28,9 +28,10 @@ data:
             "options": [
               {"text": "kube-system", "value": "kube-system", "selected": true},
               {"text": "argocd", "value": "argocd", "selected": false},
-              {"text": "infrastructure", "value": "infrastructure", "selected": false}
+              {"text": "infrastructure", "value": "infrastructure", "selected": false},
+              {"text": "external-secrets", "value": "external-secrets", "selected": false}
             ],
-            "query": "kube-system,argocd,infrastructure"
+            "query": "kube-system,argocd,infrastructure,external-secrets"
           },
           {
             "name": "pod",
@@ -67,7 +68,7 @@ data:
           "datasource": {"type": "loki", "uid": "loki"},
           "targets": [
             {
-              "expr": "sum by (namespace) (count_over_time({namespace=~\"kube-system|argocd|infrastructure\"} [$__interval]))",
+              "expr": "sum by (namespace) (count_over_time({namespace=~\"kube-system|argocd|infrastructure|external-secrets\"} [$__interval]))",
               "legendFormat": "{{namespace}}"
             }
           ],
