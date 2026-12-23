@@ -1,0 +1,30 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: geolingo-alerts
+  namespace: geolingo
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: geolingo.rules
+      rules:
+        - alert: GeoLingoTargetDown
+          expr: up{namespace="geolingo", job="geolingo"} == 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: "GeoLingo metrics target is down"
+            description: "Prometheus has been unable to scrape geolingo in namespace geolingo for 5 minutes."
+        - alert: GeoLingoHighErrorRate
+          expr: |
+            sum(rate(http_requests_total{app="geolingo",status=~"5.."}[5m]))
+            / clamp_min(sum(rate(http_requests_total{app="geolingo"}[5m])), 1) > 0.05
+            and sum(rate(http_requests_total{app="geolingo"}[5m])) > 0.05
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "GeoLingo 5xx error rate above 5%"
+            description: "GeoLingo returned >5% HTTP 5xx responses over the last 5 minutes."

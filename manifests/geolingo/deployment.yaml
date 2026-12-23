@@ -30,11 +30,19 @@ spec:
           type: RuntimeDefault
       containers:
         - name: geolingo
-          image: ghcr.io/pablomarelli/geolingo:0.1.0-5153dc95b09d8897ebcc8fbe63f09eca4ef91ca9
+          image: ghcr.io/pablomarelli/geolingo:0.1.0-32241f7062ff11c4faa0286bdcc54e9dfb5daee7
           ports:
             - name: http
               containerPort: 8000
+            - name: metrics
+              containerPort: 9091
           env:
+            - name: GEOLINGO_METRICS_PORT
+              value: "9091"
+            - name: GEOLINGO_UMAMI_WEBSITE_ID
+              value: "d5ae70db-f847-46b1-bff5-1348c43b6e70"
+            - name: GEOLINGO_UMAMI_SCRIPT_URL
+              value: https://analytics-collector.pablomarelli.dev/script.js
             - name: GEOLINGO_DATABASE_HOST
               value: postgresql.monitoring.svc.cluster.local
             - name: GEOLINGO_DATABASE_PORT

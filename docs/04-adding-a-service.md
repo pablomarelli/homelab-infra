@@ -218,3 +218,4 @@ If the service needs secrets, choose the appropriate strategy:
 - [ ] IngressRoute added to `manifests/traefik/ingress-routes.yaml`
 - [ ] Secrets configured (if needed)
 - [ ] Changes committed and pushed — ArgoCD syncs automatically
+- [ ] Observability & analytics configured per [14 — App Observability & Analytics](14-app-observability-and-analytics.md) (`ServiceMonitor`, `NetworkPolicy` for Prometheus, Umami website & script, Uptime Kuma)

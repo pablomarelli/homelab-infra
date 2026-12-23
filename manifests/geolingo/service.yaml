@@ -3,6 +3,8 @@ kind: Service
 metadata:
   name: geolingo
   namespace: geolingo
+  labels:
+    app.kubernetes.io/name: geolingo
 spec:
   type: ClusterIP
   selector:
@@ -11,3 +13,6 @@ spec:
     - name: http
       port: 8000
       targetPort: http
+    - name: metrics
+      port: 9091
+      targetPort: metrics

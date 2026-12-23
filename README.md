@@ -83,6 +83,7 @@ Rollback/fix-forward:
 | [05 — Secret Management](docs/05-secret-management.md) | ESO + 1Password and Sealed Secrets workflows |
 | [06 — Infrastructure / DNS](docs/06-infrastructure.md) | Cloudflare Tunnel and OpenTofu DNS |
 | [07 — Monitoring & Alerting](docs/07-monitoring.md) | PLG stack, Alloy, Alertmanager, Discord |
+| [14 — App Observability & Analytics](docs/14-app-observability-and-analytics.md) | Per-app checklist: Prometheus `/metrics`, Grafana dashboards, Umami analytics, Uptime Kuma |
 | [08 — Backups](docs/08-backups.md) | PostgreSQL, Uptime Kuma, and Forgejo backup strategy |
 | [10 — Node Topology](docs/10-node-topology.md) | Multi-node roles, labels, taints, and placement policy |
 | [11 — Argo CD Upgrade](docs/11-argocd-upgrade.md) | Safe upgrade process for the generated Argo CD bootstrap manifest |

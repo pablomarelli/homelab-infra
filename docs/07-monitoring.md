@@ -2,6 +2,8 @@
 
 The observability stack follows the **PLG** pattern: Prometheus (metrics) + Loki (logs) + Grafana (visualization), with Grafana Alloy as the unified collector. All components run in the `monitoring` namespace.
 
+For the step-by-step checklist to wire Prometheus metrics, Grafana dashboards, Umami analytics, and Uptime Kuma for a new application, see [14 — App Observability & Analytics](14-app-observability-and-analytics.md).
+
 ---
 
 ## Stack overview
@@ -124,7 +126,8 @@ Dashboards are stored as `ConfigMap` resources in `manifests/grafana-dashboards/
 
 | Dashboard | File | Purpose |
 |---|---|---|
-| Application logs | `configmap-application-logs.yaml` | Loki logs for `portfolio`, `finance`, `home-assistant`, and `media-share` namespaces |
+| Application logs | `configmap-application-logs.yaml` | Loki logs across all application namespaces (discovered dynamically) |
+| Application HTTP metrics | `configmap-application-metrics.yaml` | Shared Prometheus HTTP throughput, 5xx rate, p50/p95/p99 latency, and pod CPU/memory for instrumented apps |
 | Error overview | `configmap-error-overview.yaml` | Error-level log aggregation across all namespaces |
 | Infrastructure logs | `configmap-infrastructure-logs.yaml` | Logs from the `infrastructure` namespace |
 | Observability logs | `configmap-observability-logs.yaml` | Logs from the `monitoring` namespace |

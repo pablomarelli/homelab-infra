@@ -23,15 +23,13 @@ data:
         "list": [
           {
             "name": "namespace",
-            "type": "custom",
-            "current": {"text": "portfolio", "value": "portfolio"},
-            "options": [
-              {"text": "portfolio", "value": "portfolio", "selected": true},
-              {"text": "finance", "value": "finance", "selected": false},
-              {"text": "home-assistant", "value": "home-assistant", "selected": false},
-              {"text": "media-share", "value": "media-share", "selected": false}
-            ],
-            "query": "portfolio,finance,home-assistant,media-share"
+            "type": "query",
+            "datasource": {"type": "loki", "uid": "loki"},
+            "query": "label_values(namespace)",
+            "regex": "/^(?!kube-|monitoring$|argocd$|external-secrets$|infrastructure$|default$).+/",
+            "refresh": 2,
+            "sort": 1,
+            "includeAll": false
           },
           {
             "name": "pod",
