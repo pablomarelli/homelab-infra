@@ -30,7 +30,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: repbook
-          image: ghcr.io/pablomarelli/workout-tracker:0.1.0-1b0dcd4e4e5de8980cb4ff8c379912da7bb2d033
+          image: ghcr.io/pablomarelli/workout-tracker:0.1.0-a4fc7825ddb2f927f87e3703810f6bafb7993090
           ports:
             - name: http
               containerPort: 8000
