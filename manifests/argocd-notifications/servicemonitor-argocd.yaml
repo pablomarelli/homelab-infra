@@ -7,8 +7,14 @@ metadata:
     release: kube-prometheus-stack
 spec:
   selector:
-    matchLabels:
-      app.kubernetes.io/part-of: argocd
+    matchExpressions:
+      - key: app.kubernetes.io/name
+        operator: In
+        values:
+          - argocd-metrics
+          - argocd-server-metrics
+          - argocd-repo-server
+          - argocd-notifications-controller-metrics
   endpoints:
     - port: metrics
       path: /metrics
