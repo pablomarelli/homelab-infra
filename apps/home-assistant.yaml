@@ -6,6 +6,7 @@ metadata:
   labels:
     notifications.argocd/channel: main
     notifications.argocd/profile: critical
+    notifications.argocd/ntfy: deploys
 spec:
   project: default
   source:
