@@ -140,10 +140,9 @@ Use `github.com/prometheus/client_golang/prometheus/promhttp` on a dedicated `ht
 
 ### Live verification
 
-Confirm Prometheus discovered and scraped the target:
+Confirm Prometheus discovered and scraped the target (uses the Kubernetes API service proxy since Prometheus runs distroless):
 ```bash
-kubectl exec -n monitoring prometheus-kube-prometheus-stack-prometheus-0 -c prometheus -- \
-  wget -qO- 'http://127.0.0.1:9090/api/v1/query?query=up{namespace="my-app"}'
+kubectl get --raw '/api/v1/namespaces/monitoring/services/kube-prometheus-stack-prometheus:9090/proxy/api/v1/query?query=up%7Bnamespace%3D%22my-app%22%7D'
 ```
 Expect `"value":[...,"1"]`. Also confirm `https://<app>.pablomarelli.dev/metrics` does **not** return raw Prometheus metrics.
 
