@@ -38,6 +38,12 @@ server:
       value: "authentik"
     - name: AUTHENTIK_WEB__BASE_URL
       value: "https://auth.pablomarelli.dev"
+  metrics:
+    serviceMonitor:
+      enabled: true
+      interval: 30s
+      labels:
+        release: kube-prometheus-stack
 worker:
   replicas: 1
   deploymentStrategy:

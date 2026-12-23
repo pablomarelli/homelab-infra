@@ -33,6 +33,8 @@ grafana:
   grafana.ini:
     server:
       root_url: https://grafana.pablomarelli.dev
+    dashboards:
+      default_home_dashboard_path: /tmp/dashboards/homelab-overview.json
     auth:
       signout_redirect_url: https://auth.pablomarelli.dev/application/o/grafana/end-session/
       oauth_auto_login: false  # Set to true to skip Grafana login page

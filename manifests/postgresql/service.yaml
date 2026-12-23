@@ -3,9 +3,15 @@ kind: Service
 metadata:
   name: postgresql
   namespace: monitoring
+  labels:
+    app: postgresql
 spec:
   selector:
     app: postgresql
   ports:
-    - port: 5432
+    - name: postgres
+      port: 5432
       targetPort: 5432
+    - name: metrics
+      port: 9187
+      targetPort: metrics

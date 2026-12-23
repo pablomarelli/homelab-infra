@@ -12,3 +12,15 @@ spec:
       tag: v3.7.16
       digest: sha256:1336e85aaed293bd63d005086e0dd013b04078b26aaeb1c18b26a2f928af7e65
     versionOverride: v3.7.16
+    metrics:
+      prometheus:
+        addEntryPointsLabels: true
+        addRoutersLabels: true
+        addServicesLabels: true
+        service:
+          enabled: true
+        serviceMonitor:
+          enabled: true
+          interval: 30s
+          additionalLabels:
+            release: kube-prometheus-stack

@@ -132,13 +132,21 @@ Grafana uses Authentik as its OAuth2 provider (native integration, not Traefik f
 
 Dashboards are stored as `ConfigMap` resources in `manifests/grafana-dashboards/`. Grafana's sidecar container discovers them automatically via the label `grafana_dashboard: "1"`.
 
+`Homelab Overview` is configured as Grafana's default home dashboard (`grafana.ini` → `dashboards.default_home_dashboard_path: /tmp/dashboards/homelab-overview.json`), showing an Uptime Kuma-style status grid for all applications and platform services as soon as you open Grafana.
+
 | Dashboard | File | Purpose |
 |---|---|---|
+| Homelab Overview (Home) | `configmap-homelab-overview.yaml` | Default landing page: cluster vitals, UP/DEGRADED/DOWN status grid for all apps and infra, Traefik traffic, Loki errors, backups, and Argo CD snapshot |
 | Application logs | `configmap-application-logs.yaml` | Loki logs across all application namespaces (discovered dynamically) |
 | Application HTTP metrics | `configmap-application-metrics.yaml` | Shared Prometheus HTTP throughput, 5xx rate, p50/p95/p99 latency, and pod CPU/memory for instrumented apps |
 | Error overview | `configmap-error-overview.yaml` | Error-level log aggregation across all namespaces |
-| Infrastructure logs | `configmap-infrastructure-logs.yaml` | Logs from the `infrastructure` namespace |
-| Observability logs | `configmap-observability-logs.yaml` | Logs from the `monitoring` namespace |
+| Infrastructure logs | `configmap-infrastructure-logs.yaml` | Logs from `kube-system`, `argocd`, `infrastructure`, and `external-secrets` |
+| Observability logs | `configmap-observability-logs.yaml` | Logs from the `monitoring` namespace (including Dozzle and ntfy) |
+| Traefik Ingress | `configmap-traefik.yaml` | Global HTTP traffic, 4xx/5xx error rates, latency percentiles, and open connections across all routed services |
+| Backups & Storage | `configmap-backups-storage.yaml` | Backup CronJob freshness/failures, Easy Media Share storage usage vs 250 GiB threshold, PVC utilization, and node disks |
+| PostgreSQL | `configmap-postgresql.yaml` | Shared PostgreSQL health, connections, database sizes, cache hit ratio, transactions, and deadlocks (`postgres-exporter` sidecar) |
+| Argo CD (GitOps) | `configmap-argocd.yaml` | Application sync/health status table, sync activity, and controller reconciliation latency |
+| Edge & Auth | `configmap-edge-auth.yaml` | Cloudflare Tunnel HA connections/requests/errors and Authentik HTTP responses/latency |
 
 To add a new dashboard:
 1. Export the JSON from Grafana UI (Dashboard → Share → Export).
