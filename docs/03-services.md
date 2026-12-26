@@ -11,6 +11,7 @@ Full list of services running in the cluster, their namespaces, public URLs, and
 | cloudflared | `infrastructure` | — | — | Cloudflare Tunnel daemon; no public UI |
 | External Secrets Operator | `external-secrets` | — | — | Syncs secrets from 1Password |
 | Sealed Secrets controller | `kube-system` | — | — | Decrypts Sealed Secrets |
+| Tailscale Operator | `tailscale` | — | Tailscale OAuth (ESO) | Exposes private Ingress/LoadBalancer services on tailnet |
 
 ## Auth layer
 
@@ -29,6 +30,7 @@ Full list of services running in the cluster, their namespaces, public URLs, and
 | Loki | `monitoring` | — | — | Log storage; no public UI |
 | Grafana Alloy | `monitoring` | — | — | DaemonSet log collector |
 | Dozzle | `monitoring` | `dozzle.pablomarelli.dev` | Authentik forward auth | Live Kubernetes pod log viewer |
+| Headlamp | `monitoring` | `headlamp.<tailnet>.ts.net` | Tailscale only (`tag:k8s-admin`) | Read-only Kubernetes dashboard (no secrets access) |
 | ntfy | `monitoring` | `ntfy.pablomarelli.dev` | ntfy native token/user auth | Private push notification service |
 | Uptime Kuma | `monitoring` | `status.pablomarelli.dev` | Mixed (see below) | Public status page + protected admin |
 | Umami dashboard | `monitoring` | `analytics.pablomarelli.dev` | Cloudflare Access + Umami native | Private web analytics UI |
@@ -54,6 +56,7 @@ The status page uses route-level auth splitting via Traefik IngressRoutes:
 | Forgejo | `forgejo` | `git.pablomarelli.dev` | Forgejo native | `manifests/forgejo/` |
 | Home Assistant | `home-assistant` | `home.pablomarelli.dev` | App-level | `manifests/home-assistant/` |
 | Easy Media Share | `media-share` | `share.pablomarelli.dev` | Mixed: Authentik owners, public token links | `manifests/easy-media-share/` |
+| Jellyfin | `jellyfin` | `jellyfin.<tailnet>.ts.net` | Tailscale (`tag:k8s-media`) + Jellyfin native | `manifests/jellyfin/` |
 
 ## Database
 

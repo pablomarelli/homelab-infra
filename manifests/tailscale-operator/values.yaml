@@ -1,0 +1,30 @@
+# Tailscale Kubernetes Operator Helm values.
+# OAuth credentials are NOT stored here: leave oauth empty so the chart mounts
+# the pre-created Secret `operator-oauth` managed by External Secrets Operator
+# in manifests/tailscale-operator/manifests/oauth.external.yaml.
+
+installCRDs: true
+
+operatorConfig:
+  defaultTags:
+    - "tag:k8s-operator"
+  hostname: "homelab-k8s-operator"
+  logging: "info"
+  nodeSelector:
+    kubernetes.io/os: linux
+    homelab/power: battery-backed
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
+
+ingressClass:
+  name: "tailscale"
+  enabled: true
+
+proxyConfig:
+  defaultTags: "tag:k8s"
+  firewallMode: auto
