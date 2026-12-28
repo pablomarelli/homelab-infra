@@ -31,5 +31,5 @@ variable "private_subdomains" {
 variable "tailscale_private_ingress_ip" {
   description = "Tailscale CGNAT IPv4 (100.x.y.z) assigned to the traefik-private LoadBalancer Service. Leave empty until traefik-private is provisioned."
   type        = string
-  default     = ""
+  default     = "100.119.229.17"
 }
