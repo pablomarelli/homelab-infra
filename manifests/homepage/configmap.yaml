@@ -75,7 +75,7 @@ data:
     - Infrastructure & Ops:
         - ArgoCD:
             href: https://argocd.pablomarelli.dev
-            icon: argocd.svg
+            icon: argo-cd.svg
             description: GitOps continuous delivery
             siteMonitor: https://argocd.pablomarelli.dev
             namespace: argocd
