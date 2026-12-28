@@ -21,3 +21,15 @@ variable "subdomains" {
   type        = list(string)
   default     = ["argocd", "portfolio", "finance", "home", "auth", "status", "analytics", "analytics-collector", "grafana", "dozzle", "ntfy", "git", "share", "family", "data", "repbook", "arq", "geolingo"]
 }
+
+variable "private_subdomains" {
+  description = "Tailscale-only subdomains routed to the private Traefik LoadBalancer (DNS-only A records, never proxied)"
+  type        = list(string)
+  default     = ["homelab"]
+}
+
+variable "tailscale_private_ingress_ip" {
+  description = "Tailscale CGNAT IPv4 (100.x.y.z) assigned to the traefik-private LoadBalancer Service. Leave empty until traefik-private is provisioned."
+  type        = string
+  default     = ""
+}

@@ -12,6 +12,8 @@ Full list of services running in the cluster, their namespaces, public URLs, and
 | External Secrets Operator | `external-secrets` | — | — | Syncs secrets from 1Password |
 | Sealed Secrets controller | `kube-system` | — | — | Decrypts Sealed Secrets |
 | Tailscale Operator | `tailscale` | — | Tailscale OAuth (ESO) | Exposes private Ingress/LoadBalancer services on tailnet |
+| cert-manager | `cert-manager` | — | Cloudflare DNS-01 (ESO) | Issues Let's Encrypt TLS certificates for private `*.pablomarelli.dev` domains |
+| Traefik (private) | `traefik-private` | `traefik-private.<tailnet>.ts.net` | Tailscale only (`tag:k8s-admin`) | Dedicated Ingress controller (`traefik-private`) isolated from Cloudflare Tunnel |
 
 ## Auth layer
 
@@ -31,6 +33,7 @@ Full list of services running in the cluster, their namespaces, public URLs, and
 | Grafana Alloy | `monitoring` | — | — | DaemonSet log collector |
 | Dozzle | `monitoring` | `dozzle.pablomarelli.dev` | Authentik forward auth | Live Kubernetes pod log viewer |
 | Headlamp | `monitoring` | `headlamp.<tailnet>.ts.net` | Tailscale only (`tag:k8s-admin`) | Read-only Kubernetes dashboard (no secrets access) |
+| Homepage | `monitoring` | `homelab.pablomarelli.dev` | Tailscale only (`tag:k8s-admin`) | Private homelab dashboard cataloging all public & Tailscale services |
 | ntfy | `monitoring` | `ntfy.pablomarelli.dev` | ntfy native token/user auth | Private push notification service |
 | Uptime Kuma | `monitoring` | `status.pablomarelli.dev` | Mixed (see below) | Public status page + protected admin |
 | Umami dashboard | `monitoring` | `analytics.pablomarelli.dev` | Cloudflare Access + Umami native | Private web analytics UI |
@@ -56,6 +59,10 @@ The status page uses route-level auth splitting via Traefik IngressRoutes:
 | Forgejo | `forgejo` | `git.pablomarelli.dev` | Forgejo native | `manifests/forgejo/` |
 | Home Assistant | `home-assistant` | `home.pablomarelli.dev` | App-level | `manifests/home-assistant/` |
 | Easy Media Share | `media-share` | `share.pablomarelli.dev` | Mixed: Authentik owners, public token links | `manifests/easy-media-share/` |
+| Family Manager | `family-manager` | `family.pablomarelli.dev` | App-level (OIDC) | `manifests/family-manager-frontend/`, `manifests/family-manager-backend/` |
+| RepBook | `repbook` | `repbook.pablomarelli.dev` | App-level (OIDC) | `manifests/workout-tracker/` |
+| Architecture Firm Manager | `architecture-firm-manager` | `arq.pablomarelli.dev` | App-level (OIDC) + Authentik admin | `manifests/architecture-firm-manager-*` |
+| GeoLingo | `geolingo` | `geolingo.pablomarelli.dev` | App-level (OIDC) | `manifests/geolingo/` |
 | Jellyfin | `jellyfin` | `jellyfin.<tailnet>.ts.net` | Tailscale (`tag:k8s-media`) + Jellyfin native | `manifests/jellyfin/` |
 
 ## Database

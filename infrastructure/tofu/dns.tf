@@ -9,6 +9,17 @@ resource "cloudflare_dns_record" "tunnel" {
   ttl     = 1
 }
 
+resource "cloudflare_dns_record" "tailscale_private" {
+  for_each = var.tailscale_private_ingress_ip != "" ? toset(var.private_subdomains) : toset([])
+
+  zone_id = data.cloudflare_zone.main.zone_id
+  name    = "${each.value}.${var.domain}"
+  content = var.tailscale_private_ingress_ip
+  type    = "A"
+  proxied = false
+  ttl     = 300
+}
+
 resource "cloudflare_dns_record" "dotfiles_redirect" {
   zone_id = data.cloudflare_zone.main.zone_id
   name    = "dotfiles.${var.domain}"

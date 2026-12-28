@@ -1,0 +1,224 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: homepage-config
+  namespace: monitoring
+data:
+  settings.yaml: |
+    title: Homelab
+    description: Private service catalog for pablomarelli.dev
+    theme: dark
+    color: slate
+    headerStyle: boxedWidgets
+    statusStyle: dot
+    hideVersion: true
+    showStats: true
+    layout:
+      Private (Tailscale):
+        style: row
+        columns: 3
+      Infrastructure & Ops:
+        style: row
+        columns: 3
+      Observability & Alerts:
+        style: row
+        columns: 3
+      Home & Personal Apps:
+        style: row
+        columns: 3
+      Projects & Public Sites:
+        style: row
+        columns: 3
+
+  kubernetes.yaml: |
+    mode: cluster
+    ingress: false
+    traefik: false
+
+  widgets.yaml: |
+    - kubernetes:
+        cluster:
+          show: true
+          cpu: true
+          memory: true
+          showLabel: true
+          label: k3s
+        nodes:
+          show: true
+          cpu: true
+          memory: true
+          showLabel: true
+    - datetime:
+        text_size: lg
+        format:
+          timeZone: America/Argentina/Buenos_Aires
+          dateStyle: medium
+          timeStyle: short
+
+  services.yaml: |
+    - Private (Tailscale):
+        - Headlamp:
+            href: https://headlamp.birman-fish.ts.net
+            icon: headlamp.svg
+            description: Read-only Kubernetes dashboard (Tailscale)
+            siteMonitor: http://headlamp.monitoring.svc.cluster.local:80
+            namespace: monitoring
+            app: headlamp
+        - Jellyfin:
+            href: https://jellyfin.birman-fish.ts.net
+            icon: jellyfin.svg
+            description: Private media server (Tailscale)
+            siteMonitor: http://jellyfin.jellyfin.svc.cluster.local:80/health
+            namespace: jellyfin
+            app: jellyfin
+
+    - Infrastructure & Ops:
+        - ArgoCD:
+            href: https://argocd.pablomarelli.dev
+            icon: argocd.svg
+            description: GitOps continuous delivery
+            siteMonitor: https://argocd.pablomarelli.dev
+            namespace: argocd
+            podSelector: app.kubernetes.io/name=argocd-server
+        - Authentik:
+            href: https://auth.pablomarelli.dev
+            icon: authentik.svg
+            description: Identity provider & SSO
+            siteMonitor: https://auth.pablomarelli.dev
+            namespace: monitoring
+            podSelector: app.kubernetes.io/name=authentik,app.kubernetes.io/component=server
+        - Forgejo:
+            href: https://git.pablomarelli.dev
+            icon: forgejo.svg
+            description: Self-hosted Git forge
+            siteMonitor: http://forgejo.forgejo.svc.cluster.local:3000/api/healthz
+            namespace: forgejo
+            podSelector: app=forgejo
+
+    - Observability & Alerts:
+        - Grafana:
+            href: https://grafana.pablomarelli.dev
+            icon: grafana.svg
+            description: Dashboards, metrics & Loki logs
+            siteMonitor: http://kube-prometheus-stack-grafana.monitoring.svc.cluster.local:80/api/health
+            namespace: monitoring
+            podSelector: app.kubernetes.io/name=grafana
+        - Dozzle:
+            href: https://dozzle.pablomarelli.dev
+            icon: dozzle.svg
+            description: Live Kubernetes pod logs
+            siteMonitor: http://dozzle.monitoring.svc.cluster.local:8080/healthcheck
+            namespace: monitoring
+            podSelector: app=dozzle
+        - Uptime Kuma:
+            href: https://status.pablomarelli.dev
+            icon: uptime-kuma.svg
+            description: Public status page & uptime monitor
+            namespace: monitoring
+            podSelector: app=uptime-kuma
+            widget:
+              type: uptimekuma
+              url: http://uptime-kuma.monitoring.svc.cluster.local:3001
+              slug: public
+        - Umami:
+            href: https://analytics.pablomarelli.dev
+            icon: umami.svg
+            description: Private web analytics
+            siteMonitor: http://umami.monitoring.svc.cluster.local:3000/api/heartbeat
+            namespace: monitoring
+            podSelector: app=umami
+        - ntfy:
+            href: https://ntfy.pablomarelli.dev
+            icon: ntfy.svg
+            description: Private push notifications
+            siteMonitor: http://ntfy.monitoring.svc.cluster.local:80/v1/health
+            namespace: monitoring
+            podSelector: app=ntfy
+
+    - Home & Personal Apps:
+        - Home Assistant:
+            href: https://home.pablomarelli.dev
+            icon: home-assistant.svg
+            description: Home automation
+            siteMonitor: http://home-assistant-svc.home-assistant.svc.cluster.local:8123
+            namespace: home-assistant
+            podSelector: app=home-assistant
+        - Family Manager:
+            href: https://family.pablomarelli.dev
+            icon: mdi-home-heart
+            description: Household records, health & reminders
+            siteMonitor: https://family.pablomarelli.dev
+            namespace: family-manager
+            app: family-manager-frontend
+        - Finance Manager:
+            href: https://finance.pablomarelli.dev
+            icon: mdi-finance
+            description: Personal finance tracker
+            siteMonitor: https://finance.pablomarelli.dev
+            namespace: finance
+            app: finance-manager
+        - RepBook:
+            href: https://repbook.pablomarelli.dev
+            icon: mdi-dumbbell
+            description: Workout & training tracker
+            siteMonitor: https://repbook.pablomarelli.dev
+            namespace: repbook
+            app: repbook
+        - Easy Media Share:
+            href: https://share.pablomarelli.dev
+            icon: mdi-share-variant
+            description: Private photo & video sharing
+            siteMonitor: http://easy-media-share.media-share.svc.cluster.local:8080/api/health
+            namespace: media-share
+            app: easy-media-share
+
+    - Projects & Public Sites:
+        - Architecture Firm Manager:
+            href: https://arq.pablomarelli.dev
+            icon: mdi-office-building-outline
+            description: Architecture studio management
+            siteMonitor: https://arq.pablomarelli.dev
+            namespace: architecture-firm-manager
+            app: architecture-firm-manager-frontend
+        - GeoLingo:
+            href: https://geolingo.pablomarelli.dev
+            icon: mdi-earth
+            description: Geography learning app
+            siteMonitor: https://geolingo.pablomarelli.dev
+            namespace: geolingo
+            app: geolingo
+        - Dev Portfolio:
+            href: https://portfolio.pablomarelli.dev
+            icon: mdi-account-tie
+            description: Personal portfolio
+            siteMonitor: https://portfolio.pablomarelli.dev
+            namespace: portfolio
+            podSelector: app=dev-portfolio
+        - Data Library:
+            href: https://data.pablomarelli.dev
+            icon: mdi-chart-bar
+            description: Public datasets & charts
+            siteMonitor: https://data.pablomarelli.dev
+            namespace: data-library
+            podSelector: app=data-library
+
+  bookmarks.yaml: |
+    - Admin & Consoles:
+        - homelab-infra:
+            - abbr: GH
+              href: https://github.com/pablomarelli/homelab-infra
+        - Tailscale Admin:
+            - abbr: TS
+              href: https://login.tailscale.com/admin/machines
+        - Cloudflare Dashboard:
+            - abbr: CF
+              href: https://dash.cloudflare.com/
+        - Uptime Kuma Admin:
+            - abbr: UK
+              href: https://status.pablomarelli.dev/dashboard
+        - Dotfiles Installer:
+            - abbr: DF
+              href: https://dotfiles.pablomarelli.dev
+
+  custom.css: ""
+  custom.js: ""

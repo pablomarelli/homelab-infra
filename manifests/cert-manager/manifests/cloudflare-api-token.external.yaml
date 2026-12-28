@@ -1,0 +1,20 @@
+# Syncs the Cloudflare API token from 1Password (`homelab-secrets` vault,
+# item `cloudflare`, field `api-token`, also used by OpenTofu DNS management)
+# for cert-manager DNS-01 ACME challenges on pablomarelli.dev.
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: cloudflare-api-token
+  namespace: cert-manager
+spec:
+  refreshInterval: 24h
+  secretStoreRef:
+    name: onepassword
+    kind: ClusterSecretStore
+  target:
+    name: cloudflare-api-token
+    creationPolicy: Owner
+  data:
+    - secretKey: api-token
+      remoteRef:
+        key: cloudflare/api-token

@@ -12,6 +12,11 @@ spec:
       tag: v3.7.16
       digest: sha256:1336e85aaed293bd63d005086e0dd013b04078b26aaeb1c18b26a2f928af7e65
     versionOverride: v3.7.16
+    providers:
+      kubernetesIngress:
+        # Restrict public k3s Traefik to its own IngressClass so it never reconciles
+        # Tailscale-only Ingress resources owned by `traefik-private`.
+        ingressClass: traefik
     metrics:
       prometheus:
         addEntryPointsLabels: true

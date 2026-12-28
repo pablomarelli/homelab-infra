@@ -1,0 +1,74 @@
+# Dedicated private Traefik instance exposed ONLY over Tailscale (`loadBalancerClass: tailscale`).
+# Intentionally isolated from the k3s default Traefik in `kube-system` (which serves public
+# Cloudflare Tunnel traffic for `*.pablomarelli.dev`):
+#   - `skipCrds: true` in ArgoCD avoids touching k3s-owned Traefik CRDs.
+#   - `providers.kubernetesCRD.enabled: false` prevents loading any public IngressRoute.
+#   - Only standard Kubernetes `Ingress` objects with `ingressClassName: traefik-private` are served.
+
+fullnameOverride: traefik-private
+
+ingressClass:
+  enabled: true
+  isDefaultClass: false
+  name: traefik-private
+
+ingressRoute:
+  dashboard:
+    enabled: false
+
+providers:
+  kubernetesCRD:
+    enabled: false
+  kubernetesIngress:
+    enabled: true
+    ingressClass: traefik-private
+    publishedService:
+      enabled: true
+  kubernetesGateway:
+    enabled: false
+
+ports:
+  web:
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+          permanent: true
+  websecure:
+    asDefault: true
+
+service:
+  enabled: true
+  annotations:
+    tailscale.com/hostname: "traefik-private"
+    tailscale.com/tags: "tag:k8s-admin"
+  spec:
+    type: LoadBalancer
+    loadBalancerClass: tailscale
+
+nodeSelector:
+  kubernetes.io/os: linux
+  homelab/power: battery-backed
+
+resources:
+  requests:
+    cpu: 25m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+
+metrics:
+  prometheus:
+    addEntryPointsLabels: true
+    addRoutersLabels: true
+    addServicesLabels: true
+    disableAPICheck: true
+    service:
+      enabled: true
+    serviceMonitor:
+      enabled: true
+      interval: 30s
+      additionalLabels:
+        release: kube-prometheus-stack
