@@ -25,7 +25,7 @@ variable "subdomains" {
 variable "private_subdomains" {
   description = "Tailscale-only subdomains routed to the private Traefik LoadBalancer (DNS-only A records, never proxied)"
   type        = list(string)
-  default     = ["homelab"]
+  default     = ["homelab", "headlamp", "jellyfin"]
 }
 
 variable "tailscale_private_ingress_ip" {

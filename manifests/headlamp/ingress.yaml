@@ -4,14 +4,21 @@ metadata:
   name: headlamp
   namespace: monitoring
   annotations:
-    tailscale.com/tags: "tag:k8s-admin"
+    cert-manager.io/cluster-issuer: letsencrypt-prod
 spec:
-  ingressClassName: tailscale
-  defaultBackend:
-    service:
-      name: headlamp
-      port:
-        number: 80
+  ingressClassName: traefik-private
   tls:
     - hosts:
-        - headlamp
+        - headlamp.pablomarelli.dev
+      secretName: headlamp-tls
+  rules:
+    - host: headlamp.pablomarelli.dev
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: headlamp
+                port:
+                  number: 80

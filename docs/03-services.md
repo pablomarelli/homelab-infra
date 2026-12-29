@@ -32,7 +32,7 @@ Full list of services running in the cluster, their namespaces, public URLs, and
 | Loki | `monitoring` | — | — | Log storage; no public UI |
 | Grafana Alloy | `monitoring` | — | — | DaemonSet log collector |
 | Dozzle | `monitoring` | `dozzle.pablomarelli.dev` | Authentik forward auth | Live Kubernetes pod log viewer |
-| Headlamp | `monitoring` | `headlamp.<tailnet>.ts.net` | Tailscale only (`tag:k8s-admin`) | Read-only Kubernetes dashboard (no secrets access) |
+| Headlamp | `monitoring` | `headlamp.pablomarelli.dev` | Tailscale only (`tag:k8s-admin`) | Read-only Kubernetes dashboard (no secrets access) |
 | Homepage | `monitoring` | `homelab.pablomarelli.dev` | Tailscale only (`tag:k8s-admin`) | Private homelab dashboard cataloging all public & Tailscale services |
 | ntfy | `monitoring` | `ntfy.pablomarelli.dev` | ntfy native token/user auth | Private push notification service |
 | Uptime Kuma | `monitoring` | `status.pablomarelli.dev` | Mixed (see below) | Public status page + protected admin |
@@ -63,7 +63,7 @@ The status page uses route-level auth splitting via Traefik IngressRoutes:
 | RepBook | `repbook` | `repbook.pablomarelli.dev` | App-level (OIDC) | `manifests/workout-tracker/` |
 | Architecture Firm Manager | `architecture-firm-manager` | `arq.pablomarelli.dev` | App-level (OIDC) + Authentik admin | `manifests/architecture-firm-manager-*` |
 | GeoLingo | `geolingo` | `geolingo.pablomarelli.dev` | App-level (OIDC) | `manifests/geolingo/` |
-| Jellyfin | `jellyfin` | `jellyfin.<tailnet>.ts.net` | Tailscale (`tag:k8s-media`) + Jellyfin native | `manifests/jellyfin/` |
+| Jellyfin | `jellyfin` | `jellyfin.pablomarelli.dev` | Tailscale (`tag:k8s-admin`) + Jellyfin native | `manifests/jellyfin/` |
 
 ## Database
 

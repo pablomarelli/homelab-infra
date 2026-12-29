@@ -1,12 +1,12 @@
 # Jellyfin deployment
 
-Jellyfin runs as a single stateful replica on `homelab-desktop-01`, exposed privately over Tailscale (`https://jellyfin.<tailnet>.ts.net`) via the Tailscale Kubernetes Operator. It is intentionally **not** exposed through Cloudflare Tunnel.
+Jellyfin runs as a single stateful replica on `homelab-desktop-01`, exposed privately over Tailscale (`https://jellyfin.pablomarelli.dev`) via `traefik-private` (`loadBalancerClass: tailscale`, `tag:k8s-admin`) and `cert-manager`. It is intentionally **not** exposed through Cloudflare Tunnel.
 
 ## Prerequisites
 
 Complete these steps before syncing the `jellyfin` Argo CD Application:
 
-1. Ensure the `tailscale-operator` Application is synced and healthy (`kubectl get ingressclass tailscale`).
+1. Ensure `tailscale-operator`, `cert-manager`, and `traefik-private` Applications are synced and healthy (`kubectl get ingressclass traefik-private`).
 2. Apply namespaces so `jellyfin` exists:
    ```bash
    kubectl apply -f bootstrap/namespaces.yaml

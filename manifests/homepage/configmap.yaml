@@ -58,14 +58,14 @@ data:
   services.yaml: |
     - Private (Tailscale):
         - Headlamp:
-            href: https://headlamp.birman-fish.ts.net
+            href: https://headlamp.pablomarelli.dev
             icon: headlamp.svg
             description: Read-only Kubernetes dashboard (Tailscale)
             siteMonitor: http://headlamp.monitoring.svc.cluster.local:80
             namespace: monitoring
             app: headlamp
         - Jellyfin:
-            href: https://jellyfin.birman-fish.ts.net
+            href: https://jellyfin.pablomarelli.dev
             icon: jellyfin.svg
             description: Private media server (Tailscale)
             siteMonitor: http://jellyfin.jellyfin.svc.cluster.local:80/health
